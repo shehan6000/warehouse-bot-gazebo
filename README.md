@@ -46,19 +46,3 @@ python3 scripts/navigator.py
 ```bash
 gz topic -t /cmd_vel -m gz.msgs.Twist -p "linear: {x: 0.5}, angular: {z: 0.0}"
 ```
-
-## Architecture
-Gazebo Simulation
-│
-├── /lidar  (720-sample scan @ 20Hz)
-│       └──► navigator.py
-│                   ├── zone_min(front)
-│                   ├── zone_avg(left/right)
-│                   └── Decision → /cmd_vel
-│
-└── /camera/image (640×480 @ 30fps)
-
-## Navigator State Machine
-IDLE → FORWARD → OBSTACLE → TURNING → FORWARD
-↓
-ADJUST (side nudge)
