@@ -1,0 +1,212 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="warehouse">
+
+    <!-- ===== PHYSICS ===== -->
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <!-- ===== PLUGINS ===== -->
+    <plugin filename="gz-sim-physics-system"
+            name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-scene-broadcaster-system"
+            name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-user-commands-system"
+            name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-sensors-system"
+            name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <!-- ===== LIGHTING ===== -->
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 15 0 0 0</pose>
+      <diffuse>0.85 0.85 0.85 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.3 0.2 -0.9</direction>
+    </light>
+
+    <light type="point" name="ceiling_1">
+      <pose>0 0 5 0 0 0</pose>
+      <diffuse>0.7 0.7 0.8 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <attenuation><range>15</range><linear>0.05</linear></attenuation>
+    </light>
+
+    <!-- ===== FLOOR ===== -->
+    <model name="floor">
+      <static>true</static>
+      <link name="link">
+        <collision name="col">
+          <geometry><plane><normal>0 0 1</normal><size>30 20</size></plane></geometry>
+        </collision>
+        <visual name="vis">
+          <geometry><plane><normal>0 0 1</normal><size>30 20</size></plane></geometry>
+          <material>
+            <ambient>0.75 0.75 0.75 1</ambient>
+            <diffuse>0.75 0.75 0.75 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ===== OUTER WALLS ===== -->
+
+    <!-- North wall -->
+    <model name="wall_north">
+      <static>true</static><pose>0 10 1.5 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>30 0.2 3</size></box></geometry>
+          <material><ambient>0.8 0.8 0.85 1</ambient></material></visual>
+        <collision name="c"><geometry><box><size>30 0.2 3</size></box></geometry></collision>
+      </link>
+    </model>
+
+    <!-- South wall -->
+    <model name="wall_south">
+      <static>true</static><pose>0 -10 1.5 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>30 0.2 3</size></box></geometry>
+          <material><ambient>0.8 0.8 0.85 1</ambient></material></visual>
+        <collision name="c"><geometry><box><size>30 0.2 3</size></box></geometry></collision>
+      </link>
+    </model>
+
+    <!-- East wall -->
+    <model name="wall_east">
+      <static>true</static><pose>15 0 1.5 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>0.2 20 3</size></box></geometry>
+          <material><ambient>0.8 0.8 0.85 1</ambient></material></visual>
+        <collision name="c"><geometry><box><size>0.2 20 3</size></box></geometry></collision>
+      </link>
+    </model>
+
+    <!-- West wall -->
+    <model name="wall_west">
+      <static>true</static><pose>-15 0 1.5 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>0.2 20 3</size></box></geometry>
+          <material><ambient>0.8 0.8 0.85 1</ambient></material></visual>
+        <collision name="c"><geometry><box><size>0.2 20 3</size></box></geometry></collision>
+      </link>
+    </model>
+
+    <!-- ===== SHELF RACK MACRO (repeated units) ===== -->
+
+    <!-- Aisle A — Left rack -->
+    <model name="shelf_A1">
+      <static>true</static><pose>-8 6 1.0 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>6 0.4 2.0</size></box></geometry>
+          <material><ambient>0.5 0.35 0.2 1</ambient><diffuse>0.5 0.35 0.2 1</diffuse></material></visual>
+        <collision name="c"><geometry><box><size>6 0.4 2.0</size></box></geometry></collision>
+      </link>
+    </model>
+
+    <!-- Aisle A — Right rack -->
+    <model name="shelf_A2">
+      <static>true</static><pose>-8 3 1.0 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>6 0.4 2.0</size></box></geometry>
+          <material><ambient>0.5 0.35 0.2 1</ambient><diffuse>0.5 0.35 0.2 1</diffuse></material></visual>
+        <collision name="c"><geometry><box><size>6 0.4 2.0</size></box></geometry></collision>
+      </link>
+    </model>
+
+    <!-- Aisle B — Left rack -->
+    <model name="shelf_B1">
+      <static>true</static><pose>-8 -3 1.0 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>6 0.4 2.0</size></box></geometry>
+          <material><ambient>0.5 0.35 0.2 1</ambient><diffuse>0.5 0.35 0.2 1</diffuse></material></visual>
+        <collision name="c"><geometry><box><size>6 0.4 2.0</size></box></geometry></collision>
+      </link>
+    </model>
+
+    <!-- Aisle B — Right rack -->
+    <model name="shelf_B2">
+      <static>true</static><pose>-8 -6 1.0 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>6 0.4 2.0</size></box></geometry>
+          <material><ambient>0.5 0.35 0.2 1</ambient><diffuse>0.5 0.35 0.2 1</diffuse></material></visual>
+        <collision name="c"><geometry><box><size>6 0.4 2.0</size></box></geometry></collision>
+      </link>
+    </model>
+
+    <!-- Aisle C — East side racks -->
+    <model name="shelf_C1">
+      <static>true</static><pose>4 6 1.0 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>6 0.4 2.0</size></box></geometry>
+          <material><ambient>0.5 0.35 0.2 1</ambient><diffuse>0.5 0.35 0.2 1</diffuse></material></visual>
+        <collision name="c"><geometry><box><size>6 0.4 2.0</size></box></geometry></collision>
+      </link>
+    </model>
+
+    <model name="shelf_C2">
+      <static>true</static><pose>4 3 1.0 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>6 0.4 2.0</size></box></geometry>
+          <material><ambient>0.5 0.35 0.2 1</ambient><diffuse>0.5 0.35 0.2 1</diffuse></material></visual>
+        <collision name="c"><geometry><box><size>6 0.4 2.0</size></box></geometry></collision>
+      </link>
+    </model>
+
+    <model name="shelf_C3">
+      <static>true</static><pose>4 -3 1.0 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>6 0.4 2.0</size></box></geometry>
+          <material><ambient>0.5 0.35 0.2 1</ambient><diffuse>0.5 0.35 0.2 1</diffuse></material></visual>
+        <collision name="c"><geometry><box><size>6 0.4 2.0</size></box></geometry></collision>
+      </link>
+    </model>
+
+    <model name="shelf_C4">
+      <static>true</static><pose>4 -6 1.0 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>6 0.4 2.0</size></box></geometry>
+          <material><ambient>0.5 0.35 0.2 1</ambient><diffuse>0.5 0.35 0.2 1</diffuse></material></visual>
+        <collision name="c"><geometry><box><size>6 0.4 2.0</size></box></geometry></collision>
+      </link>
+    </model>
+
+    <!-- ===== SHIPPING CRATES (scattered obstacles) ===== -->
+    <model name="crate_1">
+      <static>true</static><pose>10 7 0.4 0 0 0.4</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>0.8 0.8 0.8</size></box></geometry>
+          <material><ambient>0.6 0.5 0.2 1</ambient></material></visual>
+        <collision name="c"><geometry><box><size>0.8 0.8 0.8</size></box></geometry></collision>
+      </link>
+    </model>
+
+    <model name="crate_2">
+      <static>true</static><pose>10 5 0.4 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>0.8 0.8 0.8</size></box></geometry>
+          <material><ambient>0.6 0.5 0.2 1</ambient></material></visual>
+        <collision name="c"><geometry><box><size>0.8 0.8 0.8</size></box></geometry></collision>
+      </link>
+    </model>
+
+    <model name="crate_3">
+      <static>true</static><pose>10 -7 0.4 0 0 0.2</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>0.8 0.8 0.8</size></box></geometry>
+          <material><ambient>0.6 0.5 0.2 1</ambient></material></visual>
+        <collision name="c"><geometry><box><size>0.8 0.8 0.8</size></box></geometry></collision>
+      </link>
+    </model>
+
+    <!-- ===== INCLUDE ROBOT ===== -->
+    <include>
+      <uri>model://warehouse_bot</uri>
+      <pose>-12 0 0 0 0 0</pose>
+    </include>
+
+  </world>
+</sdf>
